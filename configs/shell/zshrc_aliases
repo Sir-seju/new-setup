@@ -1,0 +1,73 @@
+TREE_IGNORE='cache|log|logs|node_modules|vendor|.git'
+
+# Files and navigation
+alias l='eza --group-directories-first'
+alias ls='eza --group-directories-first'
+alias la='eza --group-directories-first --all'
+alias ll='eza --group-directories-first --all --git --long'
+alias lt='eza --tree --level=2 --ignore-glob=${TREE_IGNORE}'
+alias ltt='eza --tree --level=3 --ignore-glob=${TREE_IGNORE}'
+alias lttt='eza --tree --level=4 --ignore-glob=${TREE_IGNORE}'
+alias ltttt='eza --tree --level=5 --ignore-glob=${TREE_IGNORE}'
+alias c='clear'
+alias cdd='cd ~/Desktop'
+alias down='cd ~/Downloads'
+alias md='mkdir -p'
+alias rd='rmdir'
+alias count='find . -type f | wc -l'
+alias path='print -l ${(s.:.)PATH}'
+alias listen='sudo lsof -i -P -n | grep LISTEN'
+alias flushcache='sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder'
+
+# Editors and shell
+alias vi='nvim'
+alias vim='nvim'
+alias v='nvim'
+alias rc='nvim ~/.zshrc'
+alias szsh='source ~/.zshrc'
+alias h='history'
+alias hg='history | grep'
+
+# Python
+alias py='python3'
+alias gnp="python3 -c 'import secrets; print(secrets.token_urlsafe(16))'"
+
+# Git
+alias gs='git status --short --branch'
+alias gl='git log --oneline --decorate --graph -20'
+
+# Docker
+alias dp='docker pull'
+alias dexec='docker exec -it'
+alias di='docker images'
+alias drm='docker rm'
+alias drmi='docker rmi -f'
+alias dcu='docker compose up'
+alias dcd='docker compose down'
+alias dcud='docker compose up -d'
+alias dsp='docker stop'
+alias dst='docker start'
+alias drd='docker run -d'
+alias dps='docker ps'
+alias dpa='docker ps -a'
+
+# Kubernetes and Terraform
+alias k='kubectl'
+alias tf='terraform'
+alias ti='terraform init'
+alias tir='terraform init --reconfigure'
+alias tff='terraform fmt'
+alias tp='terraform plan'
+alias ta='terraform apply'
+alias td='terraform destroy'
+alias tsl='terraform state list'
+
+# Go
+alias gfmt='go fmt $(go list ./... | grep -v /vendor/)'
+alias gvet='go vet $(go list ./... | grep -v /vendor/)'
+alias gtrace='go test -race $(go list ./... | grep -v /vendor/)'
+
+# Miscellaneous
+alias up='brew update && brew upgrade'
+alias ip='curl -4 https://icanhazip.com'
+alias sshh='cd ~/.ssh'
